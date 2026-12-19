@@ -35,7 +35,7 @@
 	},
 	"devDependencies": {
 		"@move-elevator/stylelint-config-scss": "^5.0.0",
-		"@stylistic/stylelint-plugin": "^6.0.2",
+		"@stylistic/stylelint-plugin": "^6.1.0",
 		"editorconfig-checker": "^7.0.0",
 		"lint-staged": "^17.7.0",
 		"npm-run-all2": "^9.1.0",
