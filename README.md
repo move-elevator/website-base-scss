@@ -318,6 +318,19 @@ same module unconfigured:
 @use "@move-elevator/website-base-scss/src/tools" as *;
 ```
 
+## Pixel values
+
+Write plain `px` and convert to `rem` in PostCSS instead of calling a function per value.
+Our projects use [`pxtorem-css`](https://www.npmjs.com/package/pxtorem-css):
+
+```js
+pxtorem({ baseSize: 16, minValue: 2, properties: ['*'] })
+```
+
+`minValue: 2` keeps `1px` lines in `px`, so they do not scale with the user's font size.
+
+`px-to-rem()` remains for `fluid-clamp()` and for calculations inside Sass.
+
 ## Configuration
 
 The tokens that remain are structural, not brand-specific. Every one is a `!default`
