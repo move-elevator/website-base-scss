@@ -77,7 +77,7 @@ Each tool has a runnable sheet in [`example/`](example):
 
 | File | Shows |
 | --- | --- |
-| [`animation.scss`](example/animation.scss) | `spin` and `scale-up` behind `motion-safe`, plus a re-scoped `scale-up` range. |
+| [`animation.scss`](example/animation.scss) | `spin`, `scale-up` and `pulse` behind `motion-safe`, plus re-scoped custom properties. |
 | [`button-reset.scss`](example/button-reset.scss) | `button-reset()` on a project selector. |
 | [`fluid-clamp.scss`](example/fluid-clamp.scss) | `fluid-clamp()` with the default and a custom breakpoint range, plus `px-to-rem()`. |
 | [`vw.scss`](example/vw.scss) | `vw()` against the default 1440px design width, an explicit one, and shorthand lists. |
@@ -222,6 +222,7 @@ Keyframes do not respect `prefers-reduced-motion` by themselves, so apply them i
 | Keyframes | Does | Custom properties (fallback) |
 | --- | --- | --- |
 | `spin` | One full turn via `rotate`. Use `animation-direction: reverse` to turn counter-clockwise. | — |
+| `pulse` | Scales up while a `box-shadow` ring grows and fades out. Set the ring color with `box-shadow: 0 0 0 0 <color>` on the element. | `--animation-pulse-from` (`0.9`), `--animation-pulse-to` (`1`), `--animation-pulse-size` (`50px`) |
 | `scale-up` | Scales out and back via `scale`. | `--animation-scale-up-from` (`1`), `--animation-scale-up-to` (`1.2`) |
 
 Custom properties follow `--animation-<keyframes>-<name>`, so they cannot clash with the

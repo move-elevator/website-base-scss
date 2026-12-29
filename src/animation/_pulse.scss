@@ -1,0 +1,17 @@
+@layer base {
+  @keyframes pulse {
+    0% {
+      scale: var(--animation-pulse-from, 0.9);
+    }
+
+    70% {
+      box-shadow: 0 0 0 var(--animation-pulse-size, 50px) transparent;
+      scale: var(--animation-pulse-to, 1);
+    }
+
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+      scale: var(--animation-pulse-from, 0.9);
+    }
+  }
+}
