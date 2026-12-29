@@ -1,0 +1,5 @@
+@use "../src/tools/list-reset" as *;
+
+.nav__list {
+  @include list-reset;
+}

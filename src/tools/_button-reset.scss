@@ -1,0 +1,7 @@
+// Strip the browser styling from a button that a component styles itself.
+
+@mixin button-reset {
+  background: 0;
+  border: 0;
+  padding: 0;
+}

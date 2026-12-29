@@ -78,11 +78,13 @@ Each tool has a runnable sheet in [`example/`](example):
 | File | Shows |
 | --- | --- |
 | [`animation.scss`](example/animation.scss) | `spin` and `scale-up` behind `motion-safe`, plus a re-scoped `scale-up` range. |
+| [`button-reset.scss`](example/button-reset.scss) | `button-reset()` on a project selector. |
 | [`fluid-clamp.scss`](example/fluid-clamp.scss) | `fluid-clamp()` with the default and a custom breakpoint range, plus `px-to-rem()`. |
 | [`vw.scss`](example/vw.scss) | `vw()` against the default 1440px design width, an explicit one, and shorthand lists. |
 | [`font-face.scss`](example/font-face.scss) | `font-face()` woff2-only, a weight variant, and a multi-format call. |
 | [`grid.scss`](example/grid.scss) | `grid-auto-fit()`, and `grid-breakout()` with one and with several nested widths. |
 | [`icon.scss`](example/icon.scss) | `icon-mask()` vs `icon-background()`, and `icon-pseudo()` for a complete `::after` icon. |
+| [`list-reset.scss`](example/list-reset.scss) | `list-reset()` on a project selector. |
 | [`motion-safe.scss`](example/motion-safe.scss) | A transition applied only when the user has not asked to reduce motion. |
 | [`visually-hidden.scss`](example/visually-hidden.scss) | The mixins on project selectors, including the focusable skip-link variant. |
 | [`z-index.scss`](example/z-index.scss) | Every `z()` step of the scale. |
@@ -96,7 +98,7 @@ repo does not install.
 | --- | --- | --- |
 | `@move-elevator/website-base-scss/src` | `@layer` order only | Default: layer order + all tools + all tokens (zero output). |
 | `.../src/layers` | `@layer` order only | The cascade layer order on its own. |
-| `.../src/tools` | no | Functions & mixins (`fluid-clamp`, `font-face`, `grid`, `icon`, `motion-safe`, `visually-hidden`, `vw`). |
+| `.../src/tools` | no | Functions & mixins (`button-reset`, `fluid-clamp`, `font-face`, `grid`, `icon`, `list-reset`, `motion-safe`, `visually-hidden`, `vw`). |
 | `.../src/tools/media` | no | `media()` re-exported from include-media, pre-wired to the token breakpoints. |
 | `.../src/tokens` | no | Breakpoints, `$black`/`$white`, the font-weight scale and the `z()` lookup. |
 | `.../src/base` | yes | Element styles, all in `@layer base`. |
@@ -248,6 +250,7 @@ name in a later layer or unlayered — the higher-priority layer wins.
 | `icon-pseudo()` | `@include icon-pseudo($identifier, $width, $height: $width, $color: currentColor)` — complete `::before` / `::after` box for a tintable icon | `$icon-path` |
 | `grid-auto-fit()` | `@include grid-auto-fit($min-col-size, $gap: 1rem)` — as many equal columns as fit | — |
 | `grid-breakout()` / `grid-breakout-full()` | `@include grid-breakout($columns, $gap, $full: full)` — centered, named content widths inside a full-width grid | `--space-grid` |
+| `list-reset()` / `button-reset()` | `@include list-reset` — strip browser styling | — |
 | `motion-safe()` | `@include motion-safe { … }` — wraps `@content` in `prefers-reduced-motion: no-preference` | — |
 | `visually-hidden()` / `visually-hidden-focusable()` | `@include visually-hidden` — hide visually, keep it for assistive tech | — |
 | `z()` | `z("sticky")` — named z-index lookup (from `tokens`) | `$z-index` map |
@@ -281,6 +284,8 @@ narrowest. Place children with `grid-column`:
 }
 ```
 
+`list-reset()` sets `list-style: none`, which makes VoiceOver in Safari stop announcing the
+list. Add `role="list"` to the markup where that information matters.
 
 `font-face()` emits woff2 only. Pass `$formats` a list to add further formats, in the
 order browsers should prefer them — the mixin maps each file extension to its CSS
