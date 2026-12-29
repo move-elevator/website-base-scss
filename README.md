@@ -184,6 +184,7 @@ declaring these on `:root`:
 | --- | --- | --- |
 | `--color-background` | `$white` | `html` |
 | `--color-text` | `$black` | `html` |
+| `--scroll-padding-top` | `auto` | `html` |
 | `--color-border` | `$black` | `hr` |
 | `--color-selection-background` | `$black` | `::selection` |
 | `--color-selection-text` | `$white` | `::selection` |
