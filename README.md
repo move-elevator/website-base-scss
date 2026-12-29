@@ -82,6 +82,7 @@ Each tool has a runnable sheet in [`example/`](example):
 | [`vw.scss`](example/vw.scss) | `vw()` against the default 1440px design width, an explicit one, and shorthand lists. |
 | [`font-face.scss`](example/font-face.scss) | `font-face()` woff2-only, a weight variant, and a multi-format call. |
 | [`icon.scss`](example/icon.scss) | `icon-mask()` vs `icon-background()`. |
+| [`grid.scss`](example/grid.scss) | `grid-auto-fit()`, and `grid-breakout()` with one and with several nested widths. |
 | [`motion-safe.scss`](example/motion-safe.scss) | A transition applied only when the user has not asked to reduce motion. |
 | [`visually-hidden.scss`](example/visually-hidden.scss) | The mixins on project selectors, including the focusable skip-link variant. |
 | [`z-index.scss`](example/z-index.scss) | Every `z()` step of the scale. |
@@ -245,6 +246,7 @@ name in a later layer or unlayered — the higher-priority layer wins.
 | `font-face()` | `@include font-face($font-name, $file-name, $weight: 400, $style: normal, $formats: woff2)` | `$font-path`, `$font-format-hints` |
 | `icon-mask()` / `icon-background()` | `@include icon-mask($identifier)` — mask (tintable) or background SVG | `$icon-path: "../Icons/"` |
 | `grid-auto-fit()` | `@include grid-auto-fit($min-col-size, $gap: 1rem)` — as many equal columns as fit | — |
+| `grid-breakout()` / `grid-breakout-full()` | `@include grid-breakout($columns, $gap, $full: full)` — centered, named content widths inside a full-width grid | `--space-grid` |
 | `motion-safe()` | `@include motion-safe { … }` — wraps `@content` in `prefers-reduced-motion: no-preference` | — |
 | `visually-hidden()` / `visually-hidden-focusable()` | `@include visually-hidden` — hide visually, keep it for assistive tech | — |
 | `z()` | `z("sticky")` — named z-index lookup (from `tokens`) | `$z-index` map |
@@ -260,6 +262,24 @@ Values that are not numbers pass through untouched:
   padding: vw(40px auto); // 2.7777777778vw auto
 }
 ```
+
+`grid-breakout()` takes a map of area names and maximum widths, from the widest to the
+narrowest. Place children with `grid-column`:
+
+```scss
+.grid {
+  @include grid-breakout((content: 1320px, content-small: 1094px));
+
+  > * { grid-column: content; }
+
+  &__full {
+    @include grid-breakout-full; // full width, children can use the same named columns
+
+    > * { grid-column: content; }
+  }
+}
+```
+
 
 `font-face()` emits woff2 only. Pass `$formats` a list to add further formats, in the
 order browsers should prefer them — the mixin maps each file extension to its CSS

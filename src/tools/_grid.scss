@@ -1,5 +1,47 @@
+@use "sass:list";
+@use "sass:map";
+
 @mixin grid-auto-fit($min-col-size, $gap: 1rem) {
   display: grid;
   gap: $gap;
   grid-template-columns: repeat(auto-fit, minmax(min($min-col-size, 100%), 1fr));
+}
+
+// Centered content columns inside a full-width grid. `$columns` maps area names to their
+// maximum widths, from the widest to the narrowest:
+//   .grid {
+//     @include grid-breakout((content: 1320px, content-small: 1094px));
+//
+//     > * { grid-column: content; }
+//   }
+//
+// See: https://ryanmulligan.dev/blog/layout-breakouts/
+
+@mixin grid-breakout($columns, $gap: var(--space-grid, clamp(1rem, 6vw, 3rem)), $full: full) {
+  $names: map.keys($columns);
+  $count: list.length($names);
+  $innermost: list.nth($names, $count);
+  $start: [#{$full}-start] minmax($gap, 1fr);
+  $end: minmax($gap, 1fr) [#{$full}-end];
+
+  @for $index from 1 to $count {
+    $name: list.nth($names, $index);
+    $next-width: map.get($columns, list.nth($names, $index + 1));
+    $offset: minmax(0, calc((#{map.get($columns, $name)} - #{$next-width}) / 2));
+    $start: list.join($start, [#{$name}-start] $offset);
+    $end: list.join($offset [#{$name}-end], $end);
+  }
+  display: grid;
+  grid-template-columns:
+    $start
+    [#{$innermost}-start] min(#{map.get($columns, $innermost)}, 100% - #{$gap} * 2) [#{$innermost}-end]
+    $end;
+}
+
+// Span a child across the whole breakout grid and hand the named columns down to its children.
+@mixin grid-breakout-full($full: full) {
+  display: grid;
+  gap: inherit;
+  grid-column: $full;
+  grid-template-columns: subgrid;
 }
