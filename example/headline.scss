@@ -1,0 +1,9 @@
+@use "../src/layers";
+@use "../src/base/headline";
+
+@layer tokens {
+  :root {
+    --font-size-h1: 54px;
+    --font-size-h2: 43px;
+  }
+}
