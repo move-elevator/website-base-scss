@@ -81,8 +81,8 @@ Each tool has a runnable sheet in [`example/`](example):
 | [`fluid-clamp.scss`](example/fluid-clamp.scss) | `fluid-clamp()` with the default and a custom breakpoint range, plus `px-to-rem()`. |
 | [`vw.scss`](example/vw.scss) | `vw()` against the default 1440px design width, an explicit one, and shorthand lists. |
 | [`font-face.scss`](example/font-face.scss) | `font-face()` woff2-only, a weight variant, and a multi-format call. |
-| [`icon.scss`](example/icon.scss) | `icon-mask()` vs `icon-background()`. |
 | [`grid.scss`](example/grid.scss) | `grid-auto-fit()`, and `grid-breakout()` with one and with several nested widths. |
+| [`icon.scss`](example/icon.scss) | `icon-mask()` vs `icon-background()`, and `icon-pseudo()` for a complete `::after` icon. |
 | [`motion-safe.scss`](example/motion-safe.scss) | A transition applied only when the user has not asked to reduce motion. |
 | [`visually-hidden.scss`](example/visually-hidden.scss) | The mixins on project selectors, including the focusable skip-link variant. |
 | [`z-index.scss`](example/z-index.scss) | Every `z()` step of the scale. |
@@ -245,6 +245,7 @@ name in a later layer or unlayered — the higher-priority layer wins.
 | `vw()` | `vw($pixels, $base-vw: $layout-vw)` — one value or a shorthand list | `$layout-vw: 1440px` |
 | `font-face()` | `@include font-face($font-name, $file-name, $weight: 400, $style: normal, $formats: woff2)` | `$font-path`, `$font-format-hints` |
 | `icon-mask()` / `icon-background()` | `@include icon-mask($identifier)` — mask (tintable) or background SVG | `$icon-path: "../Icons/"` |
+| `icon-pseudo()` | `@include icon-pseudo($identifier, $width, $height: $width, $color: currentColor)` — complete `::before` / `::after` box for a tintable icon | `$icon-path` |
 | `grid-auto-fit()` | `@include grid-auto-fit($min-col-size, $gap: 1rem)` — as many equal columns as fit | — |
 | `grid-breakout()` / `grid-breakout-full()` | `@include grid-breakout($columns, $gap, $full: full)` — centered, named content widths inside a full-width grid | `--space-grid` |
 | `motion-safe()` | `@include motion-safe { … }` — wraps `@content` in `prefers-reduced-motion: no-preference` | — |
