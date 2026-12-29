@@ -1,43 +1,37 @@
 @use "../tokens" as *;
 
+// Browser default sizes, so a project only declares the levels it changes.
+$font-sizes: (
+  h1: 2em,
+  h2: 1.5em,
+  h3: 1.17em,
+  h4: 1em,
+  h5: 0.83em,
+  h6: 0.67em
+);
+
 @layer base {
   %headline {
     color: var(--color-headline, inherit);
     font-family: var(--font-family-headline, inherit);
     font-weight: var(--font-weight-headline, #{$font-weight-semi-bold});
-    hyphens: auto;
+    hyphens: var(--hyphens-headline, auto);
+    letter-spacing: var(--letter-spacing-headline, inherit);
     line-height: var(--line-height-headline, 1.1);
     margin-block: var(--margin-block-headline, 0.75em 0);
-    text-wrap: pretty;
-    word-break: break-word;
-    word-wrap: break-word;
+    text-wrap: var(--text-wrap-headline, pretty);
+    word-break: var(--word-break-headline, break-word);
+    word-wrap: var(--word-wrap-headline, break-word);
 
     &:first-child {
       margin-top: 0;
     }
   }
 
-  h1 {
-    @extend %headline;
-  }
-
-  h2 {
-    @extend %headline;
-  }
-
-  h3 {
-    @extend %headline;
-  }
-
-  h4 {
-    @extend %headline;
-  }
-
-  h5 {
-    @extend %headline;
-  }
-
-  h6 {
-    @extend %headline;
+  @each $level, $font-size in $font-sizes {
+    #{$level} {
+      @extend %headline;
+      font-size: var(--font-size-headline, var(--font-size-#{$level}, #{$font-size}));
+    }
   }
 }

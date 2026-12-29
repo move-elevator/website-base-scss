@@ -83,6 +83,7 @@ Each tool has a runnable sheet in [`example/`](example):
 | [`vw.scss`](example/vw.scss) | `vw()` against the default 1440px design width, an explicit one, and shorthand lists. |
 | [`font-face.scss`](example/font-face.scss) | `font-face()` woff2-only, a weight variant, and a multi-format call. |
 | [`grid.scss`](example/grid.scss) | `grid-auto-fit()`, and `grid-breakout()` with one and with several nested widths. |
+| [`headline.scss`](example/headline.scss) | `base/headline` with project font sizes for two levels. |
 | [`icon.scss`](example/icon.scss) | `icon-mask()` vs `icon-background()`, and `icon-pseudo()` for a complete `::after` icon. |
 | [`list-reset.scss`](example/list-reset.scss) | `list-reset()` on a project selector. |
 | [`motion-safe.scss`](example/motion-safe.scss) | A transition applied only when the user has not asked to reduce motion. |
@@ -116,6 +117,9 @@ when a project wants them:
 @use "@move-elevator/website-base-scss/src/base/body";
 @use "@move-elevator/website-base-scss/src/base/headline";
 ```
+
+The base styles only target elements. A project that wants `.h1`–`.h6` classes, for elements
+that should only look like a headline, extends them: `.h1 { @extend h1; }`.
 
 ## Cascade layers
 
@@ -194,9 +198,16 @@ The opt-in typography partials add their own:
 | `--line-height-text` | `1.5` | `base/body` |
 | `--color-headline` | `inherit` | `base/headline` |
 | `--font-family-headline` | `inherit` | `base/headline` |
+| `--font-size-h1` … `--font-size-h6` | browser default | `base/headline` |
+| `--font-size-headline` | `--font-size-h<n>` | `base/headline`, overrides the size of every level |
 | `--font-weight-headline` | `$font-weight-semi-bold` | `base/headline` |
+| `--hyphens-headline` | `auto` | `base/headline` |
+| `--letter-spacing-headline` | `inherit` | `base/headline` |
 | `--line-height-headline` | `1.1` | `base/headline` |
 | `--margin-block-headline` | `0.75em 0` | `base/headline` |
+| `--text-wrap-headline` | `pretty` | `base/headline` |
+| `--word-break-headline` | `break-word` | `base/headline` |
+| `--word-wrap-headline` | `break-word` | `base/headline` |
 
 ## Animations
 
