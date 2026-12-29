@@ -18,3 +18,14 @@ $icon-path: "../Icons/" !default;
   background: url($icon-path + $identifier + ".svg") no-repeat center center;
   background-size: $size;
 }
+
+// The whole `::before`/`::after` box for a tintable icon:
+//   &::after { @include icon-pseudo("arrow-right", 7px, 11px); }
+@mixin icon-pseudo($identifier, $width, $height: $width, $color: currentColor) {
+  @include icon-mask($identifier);
+  background-color: $color;
+  content: "";
+  display: block;
+  height: $height;
+  width: $width;
+}

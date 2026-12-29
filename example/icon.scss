@@ -12,3 +12,7 @@
   height: 32px;
   width: 120px;
 }
+
+.link::after {
+  @include icon-pseudo("arrow-right", 7px, 11px);
+}
