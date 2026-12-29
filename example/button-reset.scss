@@ -1,0 +1,5 @@
+@use "../src/tools/button-reset" as *;
+
+.nav__toggle {
+  @include button-reset;
+}
