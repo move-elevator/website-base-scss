@@ -1,0 +1,26 @@
+@use "../src/tools/grid" as *;
+
+.teaser-list {
+  @include grid-auto-fit(280px, 24px);
+}
+
+.site {
+  @include grid-breakout((content: 1320px));
+
+  > * {
+    grid-column: content;
+  }
+}
+
+// Several nested widths, with children free to pick their column.
+.article {
+  @include grid-breakout((content: 1320px, content-small: 1094px, content-mini: 754px), 24px);
+
+  &__full {
+    @include grid-breakout-full;
+
+    > * {
+      grid-column: var(--grid-child-column, content);
+    }
+  }
+}
