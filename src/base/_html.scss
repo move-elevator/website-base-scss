@@ -6,6 +6,7 @@
     background-color: var(--color-background, #{$white});
     box-sizing: border-box;
     color: var(--color-text, #{$black});
+    scroll-padding-top: var(--scroll-padding-top, auto);
 
     @include motion-safe {
       scroll-behavior: smooth;
