@@ -1,4 +1,5 @@
 @use "../src/layers";
+@use "../src/animation/pulse";
 @use "../src/animation/scale-up";
 @use "../src/animation/spin";
 @use "../src/tools/motion-safe" as *;
@@ -22,5 +23,15 @@
 
   @include motion-safe {
     animation: scale-up 1.5s ease-in-out infinite;
+  }
+}
+
+// The ring takes its color from the element and fades out while it grows.
+.map-marker {
+  --animation-pulse-size: 20px;
+  box-shadow: 0 0 0 0 #2d3246;
+
+  @include motion-safe {
+    animation: pulse 2s infinite;
   }
 }
