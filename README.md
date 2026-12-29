@@ -95,7 +95,7 @@ repo does not install.
 | --- | --- | --- |
 | `@move-elevator/website-base-scss/src` | `@layer` order only | Default: layer order + all tools + all tokens (zero output). |
 | `.../src/layers` | `@layer` order only | The cascade layer order on its own. |
-| `.../src/tools` | no | Functions & mixins (`fluid-clamp`, `font-face`, `icon`, `motion-safe`, `visually-hidden`, `vw`). |
+| `.../src/tools` | no | Functions & mixins (`fluid-clamp`, `font-face`, `grid`, `icon`, `motion-safe`, `visually-hidden`, `vw`). |
 | `.../src/tools/media` | no | `media()` re-exported from include-media, pre-wired to the token breakpoints. |
 | `.../src/tokens` | no | Breakpoints, `$black`/`$white`, the font-weight scale and the `z()` lookup. |
 | `.../src/base` | yes | Element styles, all in `@layer base`. |
@@ -244,6 +244,7 @@ name in a later layer or unlayered — the higher-priority layer wins.
 | `vw()` | `vw($pixels, $base-vw: $layout-vw)` — one value or a shorthand list | `$layout-vw: 1440px` |
 | `font-face()` | `@include font-face($font-name, $file-name, $weight: 400, $style: normal, $formats: woff2)` | `$font-path`, `$font-format-hints` |
 | `icon-mask()` / `icon-background()` | `@include icon-mask($identifier)` — mask (tintable) or background SVG | `$icon-path: "../Icons/"` |
+| `grid-auto-fit()` | `@include grid-auto-fit($min-col-size, $gap: 1rem)` — as many equal columns as fit | — |
 | `motion-safe()` | `@include motion-safe { … }` — wraps `@content` in `prefers-reduced-motion: no-preference` | — |
 | `visually-hidden()` / `visually-hidden-focusable()` | `@include visually-hidden` — hide visually, keep it for assistive tech | — |
 | `z()` | `z("sticky")` — named z-index lookup (from `tokens`) | `$z-index` map |
